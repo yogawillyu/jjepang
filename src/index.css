@@ -1,0 +1,323 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 🌗 Base Theme */
+@layer base {
+    body {
+        @apply font-poppins bg-light-bg text-light-text transition-colors duration-500 ease-in-out min-h-screen;
+    }
+
+    .dark body {
+        @apply bg-dark-bg text-dark-text;
+    }
+}
+
+/* 🌸 Layout Umum */
+.container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* 🌸 Kartu Umum */
+.card {
+    @apply bg-light-card dark:bg-dark-card rounded-2xl shadow-soft transition-transform duration-500;
+    perspective: 1000px;
+}
+
+.card-inner {
+    @apply relative w-full h-full transition-transform duration-700;
+    transform-style: preserve-3d;
+}
+
+.card.flip .card-inner {
+    transform: rotateY(180deg) rotateX(3deg);
+}
+
+.card-front,
+.card-back {
+    @apply absolute w-full h-full flex items-center justify-center text-6xl rounded-2xl;
+    backface-visibility: hidden;
+}
+
+/* 🌸 Tampilan Depan */
+.card-front {
+    @apply bg-light-card dark:bg-dark-card text-indigo-600 dark:text-indigo-400 shadow-md;
+}
+
+/* 🌸 Tampilan Belakang */
+.card-back {
+    @apply bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-100 rotate-y-180 shadow-md;
+}
+
+/* 🌸 Hover lembut */
+.card:hover {
+    @apply shadow-glow scale-[1.02];
+}
+
+/* 🌸 Animasi Fade & Bounce */
+.fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce-slow {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.animate-bounce-slow {
+    animation: bounce-slow 3s infinite;
+}
+
+/* 🌸 Table Leaderboard */
+.table {
+    @apply w-full text-left border-collapse;
+}
+
+.table th {
+    @apply bg-indigo-500 dark:bg-indigo-600 text-white font-semibold py-3 px-4;
+}
+
+.table td {
+    @apply py-3 px-4 border-b border-gray-200 dark:border-gray-700;
+}
+
+.table tr:hover {
+    @apply bg-gray-100 dark:bg-gray-800 transition;
+}
+
+/* 🌸 Tombol umum */
+.btn {
+    @apply px-5 py-2.5 rounded-xl font-medium transition active:scale-95;
+    @apply bg-primary text-white hover:bg-primary-dark dark:bg-primary-dark dark:hover:bg-primary-light;
+}
+
+.btn-outline {
+    @apply px-5 py-2.5 rounded-xl font-medium border border-primary text-primary hover:bg-primary hover:text-white transition;
+}
+
+
+/* 🌗 Toggle dark mode switch */
+.toggle {
+    @apply cursor-pointer w-12 h-6 bg-gray-300 dark:bg-gray-600 rounded-full relative transition-colors;
+}
+
+.toggle::before {
+    content: '';
+    @apply absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-transform;
+}
+
+.dark .toggle::before {
+    transform: translateX(24px);
+}
+
+/* 🌸 Utility tambahan */
+@layer utilities {
+    .transform-style-preserve-3d {
+        transform-style: preserve-3d;
+    }
+
+    .backface-hidden {
+        backface-visibility: hidden;
+    }
+
+    .rotate-y-180 {
+        transform: rotateY(180deg);
+    }
+
+    .shadow-soft {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .shadow-glow {
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.25);
+    }
+
+    .flip .card-inner {
+        transform: rotateY(180deg);
+    }
+
+    .transform-style-preserve-3d {
+        transform-style: preserve-3d;
+    }
+
+    .backface-hidden {
+        backface-visibility: hidden;
+    }
+
+    .rotate-y-180 {
+        transform: rotateY(180deg);
+    }
+
+    .text-glow {
+        text-shadow: 0 0 10px rgba(147, 197, 253, 0.6);
+    }
+}
+
+@layer base {
+    body {
+        @apply font-poppins bg-light-bg text-light-text dark:bg-dark-bg dark:text-dark-text transition-colors duration-500;
+    }
+}
+
+/* 🌟 Animasi slide-up elegan */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+.animate-slide-up.delay-100 {
+    animation-delay: 0.1s;
+}
+
+.animate-slide-up.delay-200 {
+    animation-delay: 0.2s;
+}
+
+@keyframes fadeCard {
+    0% {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.fade-card {
+    animation: fadeCard 0.5s ease-in-out;
+}
+
+/* Tambahan efek slide halus dan kedalaman */
+@keyframes slideInNext {
+    0% {
+        transform: translateX(80%) rotateY(8deg);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateX(0) rotateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInPrev {
+    0% {
+        transform: translateX(-80%) rotateY(-8deg);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateX(0) rotateY(0);
+        opacity: 1;
+    }
+}
+
+.slide-next {
+    animation: slideInNext 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.slide-prev {
+    animation: slideInPrev 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+/* =========================
+   🎴 SLIDE ANIMATION WITH DEPTH & BOUNCE
+========================= */
+
+/* Masuk dari kiri (untuk next) */
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-80%) scale(0.96);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(80%) scale(0.96);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(80%) scale(0.96);
+        opacity: 0;
+    }
+}
+
+@keyframes slideOutLeft {
+    from {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(-80%) scale(0.96);
+        opacity: 0;
+    }
+}
+
+/* smooth cubic-bezier curve */
+.slide-in-left {
+    animation: slideInLeft 0.7s ease-out forwards;
+}
+
+.slide-in-right {
+    animation: slideInRight 0.7s ease-out forwards;
+}
+
+.slide-out-left {
+    animation: slideOutLeft 0.4s ease-out forwards;
+}
+
+.slide-out-right {
+    animation: slideOutRight 0.4s ease-out forwards;
+}
